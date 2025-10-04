@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://d4mo8inrt3x10"]
+
+[ext_resource type="Texture2D" uid="uid://55ykx0i3b4bn" path="res://assets/ship1.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://bl44g25aiutd0" path="res://scripts/control.gd" id="1_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://btv8j01ki83h8" path="res://assets/shield.png" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://cid4eksdpha52" path="res://assets/flame.png" id="4_dqkch"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qhqgy"]
+radius = 33.0
+
+[node name="Player" type="Node2D"]
+script = ExtResource("1_qhqgy")
+
+[node name="ShipArea" type="Area2D" parent="."]
+
+[node name="ShipSprite" type="Sprite2D" parent="ShipArea"]
+texture = ExtResource("1_3vyb7")
+
+[node name="PositionLabel" type="Label" parent="ShipArea/ShipSprite"]
+offset_left = -20.0
+offset_top = -56.0
+offset_right = 20.0
+offset_bottom = -33.0
+text = "YOU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="ShipArea/ShipSprite"]
+position = Vector2(0, 1.9999999)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("2_g2els")
+
+[node name="Flame" type="Sprite2D" parent="ShipArea/ShipSprite"]
+position = Vector2(0, -32)
+rotation = 3.1415927
+texture = ExtResource("4_dqkch")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShipArea"]
+shape = SubResource("CircleShape2D_qhqgy")
